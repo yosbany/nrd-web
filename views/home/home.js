@@ -273,14 +273,6 @@ function buildPromos({ business, webContent }) {
       href: catalogUrl,
       image: 'assets/images/products/pasta-frola-ddl.webp',
       external: true
-    },
-    {
-      title: 'Lunch para eventos',
-      body: 'Armamos opciones para reuniones, cumpleaños y empresas.',
-      cta: 'Ver opciones',
-      href: '#eventos',
-      image: 'assets/images/gallery/vitrina.webp',
-      external: false
     }
   ];
 
