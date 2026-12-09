@@ -1,4 +1,10 @@
 export const DEFAULT_PRODUCTS = [
+  {"id":"pan-con-grasa","name":"Pan con grasa","category":"Panes","description":"Una opción clásica para acompañar el mate.","img":"assets/images/products/pan-con-grasa.jpg","alt":"Pan con grasa"},
+  {"id":"alfajor-de-maicena","name":"Alfajor de maicena","category":"Pastelería","description":"Un clásico para la merienda.","img":"assets/images/products/alfajor-de-maicena.jpg","alt":"Alfajor de maicena"},
+  {"id":"sandwich-blanco-olimpico","name":"Sándwich olímpico","category":"Sandwichería","description":"Una opción para cualquier momento del día.","img":"assets/images/products/sandwich-blanco-olimpico.jpg","alt":"Sándwich olímpico"},
+  {"id":"milanesa-de-carne-al-pan","name":"Milanesa de carne al pan","category":"Rotisería","description":"Una opción para el almuerzo.","img":"assets/images/products/milanesa-de-carne-al-pan.jpg","alt":"Milanesa de carne al pan"},
+  {"id":"flan-con-dulce-de-leche","name":"Flan con dulce de leche","category":"Postres","description":"Un clásico de postre.","img":"assets/images/products/flan-con-dulce-de-leche.jpg","alt":"Flan con dulce de leche"},
+  {"id":"empanada-de-carne","name":"Empanada de carne","category":"Salados","description":"Ideal para una comida rápida.","img":"assets/images/products/empanada-de-carne.jpg","alt":"Empanada de carne"},
   {
     id: 'pan-flauta',
     name: 'Pan Flauta',
