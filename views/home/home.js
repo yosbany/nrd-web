@@ -251,7 +251,20 @@ function buildPromos({ business, webContent }) {
         external: true
       };
 
+  const waDigits = String(business?.whatsappE164 || '+59899646848').replace(/[^\d]/g, '');
+  const lunchLink = `https://wa.me/${waDigits}?text=${encodeURIComponent('Hola! Quiero reservar un lunch para las fiestas.')}`;
   const promos = [
+    {
+      id: 'lunch-fiestas',
+      title: 'Lunch para tus fiestas',
+      body: 'Armá tu lunch a gusto para Navidad, Año Nuevo y reuniones familiares. Elegí tus bocaditos y masas finas.',
+      cta: 'Reservá por WhatsApp',
+      href: lunchLink,
+      image: 'assets/images/promotions/lunch-fiestas-2026.png',
+      alt: 'Menú de lunch para las fiestas de Nueva Río D’or: sándwiches copetín, pebetes, canastitas, empanaditas, medialunitas, tartas, jesuitas, alemanitas y masas finas. Reservas al 099 646 848.',
+      poster: true,
+      external: true
+    },
     firstPromo,
     {
       title: 'Pastelería para compartir',
@@ -275,9 +288,9 @@ function buildPromos({ business, webContent }) {
   return `
     <section class="reveal" aria-label="Promociones">
       ${promos.map((p) => `
-        <article class="promo-strip ${p.flip ? 'promo-strip--flip' : ''}">
+        <article ${p.id ? `id="${escapeHtml(p.id)}"` : ''} class="promo-strip ${p.flip ? 'promo-strip--flip' : ''} ${p.poster ? 'promo-strip--poster' : ''}">
           <div class="promo-strip__media">
-            <img src="${escapeHtml(p.image)}" alt="" loading="lazy" decoding="async">
+            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.alt || '')}" ${p.poster ? 'width="1122" height="1402"' : ''} loading="lazy" decoding="async">
           </div>
           <div class="promo-strip__body">
             <h2 class="font-display text-3xl sm:text-4xl tracking-tight text-balance">${escapeHtml(p.title)}</h2>

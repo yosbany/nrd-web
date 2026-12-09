@@ -284,6 +284,28 @@ details.faq-item > summary::after {
   }
 }
 
+/* Posters promocionales: preservar la pieza completa, sin zoom ni recortes. */
+.promo-strip--poster .promo-strip__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  background: var(--surface-2);
+}
+
+.promo-strip--poster .promo-strip__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 760px;
+  object-fit: contain;
+  transform: none;
+}
+
+.promo-strip--poster:hover .promo-strip__media img {
+  transform: none;
+}
+
 /* Category tiles */
 .category-grid {
   display: grid;
