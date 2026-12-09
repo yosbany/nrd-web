@@ -272,8 +272,7 @@ function buildPromos({ business, webContent }) {
       cta: 'Explorar catálogo',
       href: catalogUrl,
       image: 'assets/images/products/pasta-frola-ddl.webp',
-      external: true,
-      flip: true
+      external: true
     },
     {
       title: 'Lunch para eventos',
@@ -287,8 +286,8 @@ function buildPromos({ business, webContent }) {
 
   return `
     <section class="reveal" aria-label="Promociones">
-      ${promos.map((p) => `
-        <article ${p.id ? `id="${escapeHtml(p.id)}"` : ''} class="promo-strip ${p.flip ? 'promo-strip--flip' : ''} ${p.poster ? 'promo-strip--poster' : ''}">
+      ${promos.map((p, index) => `
+        <article ${p.id ? `id="${escapeHtml(p.id)}"` : ''} class="promo-strip ${index % 2 === 0 ? 'promo-strip--flip' : ''} ${p.poster ? 'promo-strip--poster' : ''}">
           <div class="promo-strip__media">
             <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.alt || '')}" ${p.poster ? 'width="1122" height="1402"' : ''} loading="lazy" decoding="async">
           </div>
