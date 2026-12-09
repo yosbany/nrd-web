@@ -456,3 +456,8 @@ details.faq-item[open] > summary::after {
 .product-price__previous { font-size: .9em; opacity: .8; }
 .product-inquiry { display: inline-block; margin-top: .65rem; color: #a50058; font-size: .875rem; font-weight: 600; }
 .category-tile .product-price { color: #fff; }
+
+/* Separate the hero from the first promotional strip. */
+section[aria-label="Promociones"] {
+  padding-top: clamp(2rem, 4vw, 4rem);
+}
