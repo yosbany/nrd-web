@@ -206,23 +206,24 @@ function buildHero({ business }) {
   return `
     <section id="inicio" class="hero-fullbleed">
       <div class="hero-fullbleed__media" aria-hidden="true">
-        <img src="assets/images/gallery/fachada.webp" alt="" width="1360" height="1020" fetchpriority="high" decoding="async">
+        <img class="hero-product-primary" src="assets/images/products/bizcochos.webp" alt="" fetchpriority="high" decoding="async">
+        <img class="hero-product-secondary" src="assets/images/products/pasta-frola-ddl.webp" alt="" loading="lazy" decoding="async">
       </div>
       <div class="hero-fullbleed__overlay" aria-hidden="true"></div>
       <div class="hero-fullbleed__content">
-        <p class="text-xs sm:text-sm tracking-[0.2em] uppercase text-white/80 mb-3">${escapeHtml(eyebrow)}</p>
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-balance max-w-3xl">
+        <p class="hero-eyebrow"><span aria-hidden="true"></span>${escapeHtml(eyebrow)}</p>
+        <h1 class="hero-title font-display">
           ${escapeHtml(title)}
         </h1>
-        <p class="mt-4 text-base sm:text-lg text-white/85 max-w-xl leading-relaxed">
+        <p class="hero-description">
           ${escapeHtml(subtitle)}
         </p>
-        <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="hero-actions">
           <a id="hero-catalogo" href="#" target="_blank" rel="noopener" class="btn btn-primary">
-            Pedir por catálogo
+            Ver catálogo y pedir <span aria-hidden="true">→</span>
           </a>
-          <a id="hero-pedidosya" href="#" target="_blank" rel="noopener" class="btn-ghost text-white/90 hover:text-white text-sm">
-            También en PedidosYa
+          <a id="hero-pedidosya" href="#" target="_blank" rel="noopener" class="hero-secondary btn">
+            PedidosYa
           </a>
         </div>
       </div>
@@ -640,10 +641,10 @@ export function initializeHome({ business, webContent, showToast, openLightbox }
 
   container.innerHTML = `
     ${buildHero({ business })}
-    ${buildPromos({ business, webContent })}
     ${buildBrandActivities()}
     ${buildCategories({ business })}
     ${buildProductStrip({ products })}
+    ${buildPromos({ business, webContent })}
     ${buildOrderStrip({ business })}
     ${buildTestimonials({ testimonials })}
     ${buildEvents({ business })}
