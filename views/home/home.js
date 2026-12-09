@@ -167,7 +167,7 @@ function mapFaq(list) {
     { q: '¿Cómo hago un pedido?', a: 'Los pedidos se realizan por el catálogo online. Ahí vas a ver productos y opciones disponibles.' },
     { q: '¿Cuál es el horario?', a: 'Martes a domingo de 7:30 a 22:30. Lunes cerrado.' },
     { q: '¿Hacen lunch para eventos?', a: 'Sí. Armamos lunch para eventos y opciones a medida. Consultanos por WhatsApp para coordinar.' },
-    { q: '¿Cuándo usar WhatsApp?', a: 'WhatsApp es solo para pedidos especiales, grandes volúmenes o coordinaciones fuera de lo habitual.' }
+    { q: '¿Cuándo usar WhatsApp?', a: 'WhatsApp es solo para pedidos especiales, grandes volúmenes o coordinaciones fuera de lo habitual. Escribinos solo mensajes, no llamadas.' }
   ];
   if (!Array.isArray(list) || !list.length) return fallback;
   return list
@@ -400,7 +400,7 @@ function buildOrderStrip({ business }) {
             <a id="pedir-whatsapp" href="${escapeHtml(waLink)}" target="_blank" rel="noopener" class="btn-ghost text-white/85">WhatsApp (pedido especial)</a>
           </div>
           <p class="text-xs text-white/50 max-w-md">
-            WhatsApp solo para pedidos especiales, grandes volúmenes o coordinaciones fuera de lo habitual.
+            WhatsApp solo para pedidos especiales, grandes volúmenes o coordinaciones fuera de lo habitual. Escribinos solo mensajes, por favor no llamadas.
           </p>
         </div>
       </div>
@@ -445,7 +445,7 @@ function buildEvents({ business }) {
           <ul class="mt-6 space-y-2 text-sm text-neutral-700">
             <li>Para 5, 10 o 15 personas</li>
             <li>Retiro o envío a coordinar</li>
-            <li>Consulta por WhatsApp</li>
+            <li>Consulta por WhatsApp (solo mensajes, no llamadas)</li>
           </ul>
           <div class="mt-8">
             <a href="${escapeHtml(waLink)}" target="_blank" rel="noopener" class="btn btn-primary">Consultar por WhatsApp</a>
@@ -497,7 +497,7 @@ function buildContact({ business }) {
           <p class="text-xs tracking-[0.2em] uppercase text-neutral-500 mb-2">Contacto</p>
           <h2 class="font-display text-3xl sm:text-4xl tracking-tight">Pedido especial</h2>
           <p class="mt-4 text-neutral-600 leading-relaxed max-w-md">
-            Este formulario abre WhatsApp y es solo para pedidos especiales o coordinaciones extraordinarias.
+            Este formulario abre WhatsApp y es solo para pedidos especiales o coordinaciones extraordinarias. Por WhatsApp escribinos solo mensajes, no llamadas.
             Para pedidos habituales usá el <a id="contacto-catalogo" href="#" target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-red-600">catálogo online</a>.
           </p>
         </div>
