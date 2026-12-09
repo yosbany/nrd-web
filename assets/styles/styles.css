@@ -426,3 +426,178 @@ details.faq-item[open] > summary::after {
     transition-duration: 0.001ms !important;
   }
 }
+
+
+/* Portada editorial — conserva los tokens oficiales de Nueva Río D’or. */
+.hero-fullbleed {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-areas: "copy media";
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  max-width: 82rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 4rem);
+  min-height: auto;
+  background: var(--nrd-cream);
+  color: var(--nrd-cocoa);
+  overflow: visible;
+}
+.hero-fullbleed__overlay { display: none; }
+.hero-fullbleed__content {
+  grid-area: copy;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 0 0 1.1rem;
+  color: var(--nrd-primary-hover);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.hero-eyebrow span {
+  width: 1.6rem;
+  height: 3px;
+  flex: 0 0 auto;
+  background: var(--nrd-gold);
+}
+.hero-title {
+  font-size: clamp(2.25rem, 4.4vw, 4.25rem);
+  line-height: 1.06;
+  letter-spacing: -.048em;
+  font-weight: 800;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.hero-description {
+  margin-top: 1.25rem;
+  color: var(--nrd-text-muted);
+  font-size: clamp(.95rem, 1.3vw, 1.1rem);
+  line-height: 1.75;
+  max-width: 35rem;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .75rem;
+  margin-top: 1.75rem;
+}
+.btn-primary {
+  border-radius: var(--nrd-radius-sm);
+  font-weight: 700;
+  letter-spacing: 0;
+  min-height: 44px;
+}
+.hero-actions .btn-primary { padding-inline: 1.25rem; }
+.hero-secondary {
+  min-height: 44px;
+  padding: .85rem 1.25rem;
+  border: 1px solid var(--nrd-cocoa);
+  border-radius: var(--nrd-radius-sm);
+  color: var(--nrd-cocoa);
+  font-size: .8125rem;
+  font-weight: 700;
+  transition: background .2s ease, color .2s ease;
+}
+.hero-secondary:hover {
+  background: var(--nrd-cocoa);
+  color: var(--nrd-white);
+}
+.hero-fullbleed__media {
+  grid-area: media;
+  position: relative;
+  inset: auto;
+  aspect-ratio: 1.12;
+  width: 100%;
+  isolation: isolate;
+  min-width: 0;
+}
+.hero-fullbleed__media img {
+  position: absolute;
+  object-fit: cover;
+  transform: none;
+  border-radius: var(--nrd-radius-md);
+}
+.hero-fullbleed__media .hero-product-primary {
+  top: 0;
+  left: 0;
+  width: 89%;
+  height: 88%;
+}
+.hero-fullbleed__media .hero-product-secondary {
+  right: 0;
+  bottom: 0;
+  width: 43%;
+  height: 42%;
+  border: 5px solid var(--nrd-cream);
+  box-shadow: var(--nrd-shadow-card);
+}
+.brand-activities {
+  border-block: 1px solid var(--nrd-border);
+}
+.brand-activities__item { gap: .5rem; }
+.brand-activities__item img { width: 2.25rem; height: 2.25rem; }
+#productos { padding-top: clamp(2.75rem, 6vw, 5rem); }
+#productos h2 { color: var(--nrd-cocoa); font-weight: 800; }
+.category-grid { gap: 1rem; }
+.category-tile {
+  min-height: clamp(180px, 23vw, 270px);
+  border-radius: var(--nrd-radius-sm);
+}
+.category-tile__overlay {
+  background: linear-gradient(180deg, transparent 15%, rgba(41, 21, 12, .8) 100%);
+}
+.category-tile__label { left: 1rem; right: 1rem; bottom: 1rem; }
+.category-tile__label .font-display { font-weight: 700; }
+.product-strip__item img { border-radius: var(--nrd-radius-sm); }
+.promo-strip__body { background: var(--nrd-cream); }
+.promo-strip__body h2 { font-weight: 800; }
+#pedir, footer { background: var(--nrd-cocoa); }
+#site-banners .site-top-banner--hours {
+  background: var(--nrd-cream);
+  color: var(--nrd-cocoa);
+}
+header .nav-link:hover { color: var(--nrd-primary-hover); }
+@media (min-width: 768px) and (max-width: 1023px) {
+  header nav { gap: 1rem; }
+  header .brand-lockup img { width: 148px; }
+}
+@media (max-width: 767px) {
+  .hero-fullbleed {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "media";
+    gap: 1.5rem;
+    padding-block: 2rem 1.75rem;
+  }
+  .hero-title { font-size: clamp(2rem, 7vw, 3.25rem); }
+  .hero-description { margin-top: .85rem; }
+  .hero-actions { margin-top: 1.25rem; }
+  .hero-fullbleed__media { aspect-ratio: 1.65; }
+  .hero-fullbleed__media .hero-product-secondary { border-width: 4px; }
+  .brand-activities__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .8rem 1.25rem;
+  }
+  .brand-activities__item { flex: 0 1 auto; }
+  .brand-activities__item img { width: 1.8rem; height: 1.8rem; }
+  .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+  .category-tile { min-height: 155px; }
+  .category-tile__label { left: .75rem; right: .75rem; bottom: .75rem; }
+  .category-tile__label .font-display { font-size: 1rem; line-height: 1.2; }
+  .category-tile__label .text-sm { font-size: .7rem; line-height: 1.3; }
+}
+@media (max-width: 350px) {
+  .hero-actions .btn { flex: 1 1 100%; }
+  .category-grid { grid-template-columns: minmax(0, 1fr); }
+}
