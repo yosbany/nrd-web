@@ -123,6 +123,13 @@ function escapeHtml(str) {
     .replaceAll("'", '&#039;');
 }
 
+// Variantes responsive generadas (ver docs/seo/). Si no existen, el navegador usa src.
+function srcsetFor(path) {
+  const m = /^(.*)\.webp$/.exec(path || '');
+  if (!m) return '';
+  return `${m[1]}-480.webp 480w, ${m[1]}-800.webp 800w, ${m[1]}-1200.webp 1200w, ${path} 1360w`;
+}
+
 function renderStars(rating) {
   const r = Math.max(0, Math.min(5, Number(rating || 0)));
   return Array.from({ length: 5 }).map((_, i) => {
@@ -206,7 +213,7 @@ function buildHero({ business }) {
   return `
     <section id="inicio" class="hero-fullbleed">
       <div class="hero-fullbleed__media" aria-hidden="true">
-        <img src="assets/images/gallery/fachada.webp" alt="" width="1360" height="1020" fetchpriority="high" decoding="async">
+        <img src="assets/images/gallery/fachada.webp" srcset="assets/images/gallery/fachada-480.webp 480w, assets/images/gallery/fachada-800.webp 800w, assets/images/gallery/fachada-1200.webp 1200w, assets/images/gallery/fachada.webp 1360w" sizes="100vw" alt="Fachada de Nueva Río D’or en Dr Juan B. Morelli 3475, Montevideo" width="1360" height="1020" fetchpriority="high" decoding="async">
       </div>
       <div class="hero-fullbleed__overlay" aria-hidden="true"></div>
       <div class="hero-fullbleed__content">
@@ -277,7 +284,7 @@ function buildPromos({ business, webContent }) {
       ${promos.map((p) => `
         <article class="promo-strip ${p.flip ? 'promo-strip--flip' : ''}">
           <div class="promo-strip__media">
-            <img src="${escapeHtml(p.image)}" alt="" loading="lazy" decoding="async">
+            <img src="${escapeHtml(p.image)}" srcset="${escapeHtml(srcsetFor(p.image))}" sizes="(min-width:768px) 50vw, 100vw" alt="" width="1200" height="800" loading="lazy" decoding="async">
           </div>
           <div class="promo-strip__body">
             <h2 class="font-display text-3xl sm:text-4xl tracking-tight text-balance">${escapeHtml(p.title)}</h2>
@@ -334,7 +341,7 @@ function buildCategories({ business }) {
           const external = !String(href).startsWith('#');
           return `
             <a class="category-tile" href="${escapeHtml(href)}" ${external ? 'target="_blank" rel="noopener"' : ''}>
-              <img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async">
+              <img src="${escapeHtml(c.image)}" srcset="${escapeHtml(srcsetFor(c.image))}" sizes="(min-width:768px) 33vw, 100vw" alt="${escapeHtml(c.name)}" width="800" height="600" loading="lazy" decoding="async">
               <div class="category-tile__overlay" aria-hidden="true"></div>
               <div class="category-tile__label">
                 <p class="font-display text-2xl tracking-tight">${escapeHtml(c.name)}</p>
@@ -363,7 +370,7 @@ function buildProductStrip({ products }) {
           ${products.map((p) => `
             <article class="product-strip__item">
               <button type="button" class="product-img-btn w-full text-left" data-src="${escapeHtml(p.img)}" data-alt="${escapeHtml(p.alt)}" data-caption="${escapeHtml(p.name)}">
-                <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.alt)}" loading="lazy" decoding="async">
+                <img src="${escapeHtml(p.img)}" srcset="${escapeHtml(srcsetFor(p.img))}" sizes="(min-width:1024px) 300px, 50vw" alt="${escapeHtml(p.alt)}" width="800" height="800" loading="lazy" decoding="async">
               </button>
               <p class="mt-3 text-xs tracking-[0.14em] uppercase text-neutral-500">${escapeHtml(p.category)}</p>
               <h3 class="font-display text-lg tracking-tight mt-1">${escapeHtml(p.name)}</h3>
@@ -418,7 +425,7 @@ function buildTestimonials({ testimonials }) {
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
         ${testimonials.map((t) => `
           <figure>
-            <div class="flex gap-0.5 mb-3" aria-label="${escapeHtml(t.rating)} de 5">${renderStars(t.rating)}</div>
+            <div class="flex gap-0.5 mb-3" role="img" aria-label="${escapeHtml(t.rating)} de 5">${renderStars(t.rating)}</div>
             <blockquote class="text-neutral-700 leading-relaxed">“${escapeHtml(t.text)}”</blockquote>
             <figcaption class="mt-4 font-display text-lg tracking-tight">${escapeHtml(t.name)}</figcaption>
           </figure>
@@ -452,7 +459,7 @@ function buildEvents({ business }) {
           </div>
         </div>
         <div class="overflow-hidden min-h-[280px]">
-          <img src="assets/images/gallery/vitrina.webp" alt="Vitrina de productos" class="w-full h-full object-cover min-h-[280px]" width="1360" height="765" loading="lazy" decoding="async">
+          <img src="assets/images/gallery/vitrina.webp" alt="Vitrina de productos de Nueva Río D’or" srcset="${escapeHtml(srcsetFor('assets/images/gallery/vitrina.webp'))}" sizes="(min-width:1024px) 50vw, 100vw" class="w-full h-full object-cover min-h-[280px]" width="1200" height="675" loading="lazy" decoding="async">
         </div>
       </div>
     </section>

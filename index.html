@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-UY">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,7 +31,9 @@
   <link rel="preconnect" href="https://api.nrdonline.site">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap"></noscript>
   <link rel="stylesheet" href="assets/styles/tailwind.generated.css">
   <link rel="stylesheet" href="assets/styles/styles.css">
 
@@ -233,11 +235,11 @@
       </div>
     </div>
     <div class="border-t border-white/10">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-xs text-neutral-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-xs text-neutral-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
         <p>© <span id="year"></span> Panadería Nueva Río D'or</p>
         <p class="flex gap-4">
-          <a class="hover:text-white transition-colors" href="sitemap.xml">Sitemap</a>
-          <a class="hover:text-white transition-colors" href="robots.txt">Robots</a>
+          <a class="text-neutral-300 hover:text-white transition-colors" href="sitemap.xml">Sitemap</a>
+          <a class="text-neutral-300 hover:text-white transition-colors" href="robots.txt">Robots</a>
         </p>
       </div>
     </div>
