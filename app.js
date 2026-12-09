@@ -102,11 +102,6 @@ function setupBusinessBindings() {
   const wa = buildWhatsappLink();
   setHref('floating-whatsapp', wa);
   setHref('mobile-whatsapp-special', wa);
-  const holidayDigits = String(BUSINESS.whatsappE164 || '').replace(/[^\d]/g, '');
-  if (holidayDigits) {
-    setHref('holiday-lunch-whatsapp', `https://wa.me/${holidayDigits}?text=${encodeURIComponent('Hola! Quiero reservar un lunch para las fiestas.')}`);
-    setText('holiday-lunch-phone', BUSINESS.whatsappDisplay);
-  }
 
   setHref('footer-pedidosya', BUSINESS.pedidosYaUrl || '#');
   const py = document.getElementById('footer-pedidosya');
