@@ -1,55 +1,6 @@
-const logger = window.logger || console;
+import { DEFAULT_PRODUCTS, DEFAULT_CATEGORIES } from './products.js';
 
-const DEFAULT_PRODUCTS = [
-  {
-    id: 'pan-flauta',
-    name: 'Pan Flauta',
-    category: 'Panes',
-    description: 'Clásico y fresco, ideal para todos los días.',
-    img: 'assets/images/products/pan-flauta.webp',
-    alt: 'Pan flauta'
-  },
-  {
-    id: 'bizcochos',
-    name: 'Bizcochos (¼ kg)',
-    category: 'Bizcochos',
-    description: 'Surtido para acompañar el mate o el café.',
-    img: 'assets/images/products/bizcochos.webp',
-    alt: 'Bizcochos surtidos'
-  },
-  {
-    id: 'alfajor-suizo',
-    name: 'Alfajor suizo',
-    category: 'Pastelería',
-    description: 'Dulce, colorido y tentador. Ideal para un antojo.',
-    img: 'assets/images/products/alfajor-suizo.webp',
-    alt: 'Alfajores suizos'
-  },
-  {
-    id: 'pasta-frola',
-    name: 'Pasta frola',
-    category: 'Pastelería',
-    description: 'Clásica, ideal para compartir.',
-    img: 'assets/images/products/pasta-frola-ddl.webp',
-    alt: 'Pasta frola'
-  },
-  {
-    id: 'empanada-jq',
-    name: 'Empanada de jamón y queso',
-    category: 'Salados',
-    description: 'Rellena y dorada, lista para disfrutar.',
-    img: 'assets/images/products/empanada-jamon-queso.webp',
-    alt: 'Empanada de jamón y queso'
-  },
-  {
-    id: 'medialuna-rellena',
-    name: 'Medialuna rellena',
-    category: 'Salados',
-    description: 'Ideal para una colación rápida.',
-    img: 'assets/images/products/medialuna-rellena.webp',
-    alt: 'Medialuna rellena'
-  }
-];
+const logger = window.logger || console;
 
 const DEFAULT_TESTIMONIALS = [
   {
@@ -69,51 +20,6 @@ const DEFAULT_TESTIMONIALS = [
   }
 ];
 
-const DEFAULT_CATEGORIES = [
-  {
-    id: 'panes',
-    name: 'Panes',
-    description: 'Frescos todos los días',
-    image: 'assets/images/products/pan-flauta.webp',
-    href: null
-  },
-  {
-    id: 'bizcochos',
-    name: 'Bizcochos',
-    description: 'Para el mate y la sobremesa',
-    image: 'assets/images/products/bizcochos.webp',
-    href: null
-  },
-  {
-    id: 'pasteleria',
-    name: 'Pastelería',
-    description: 'Clásicos y tentaciones',
-    image: 'assets/images/products/pasta-frola-ddl.webp',
-    href: null
-  },
-  {
-    id: 'salados',
-    name: 'Salados',
-    description: 'Listos para llevar',
-    image: 'assets/images/products/empanada-jamon-queso.webp',
-    href: null
-  },
-  {
-    id: 'eventos',
-    name: 'Lunch & eventos',
-    description: 'Para reuniones y celebraciones',
-    image: 'assets/images/gallery/vitrina.webp',
-    href: '#eventos'
-  },
-  {
-    id: 'local',
-    name: 'Nuestro local',
-    description: 'Te esperamos en Morelli',
-    image: 'assets/images/gallery/fachada.webp',
-    href: '#ubicacion'
-  }
-];
-
 function escapeHtml(str) {
   return String(str || '')
     .replaceAll('&', '&amp;')
@@ -121,6 +27,24 @@ function escapeHtml(str) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#039;');
+}
+
+function productInquiryUrl(business, name) {
+  const digits = String(business?.whatsappE164 || '+59899646848').replace(/[^\d]/g, '');
+  return `https://wa.me/${digits}?text=${encodeURIComponent('Hola! Quisiera consultar por ' + name + '. ¿Tienen disponibilidad y me pasan el precio?')}`;
+}
+
+function offerLabel(item) {
+  const label = String(item.badge || '').trim();
+  return label ? `<span class="product-badge">${escapeHtml(label)}</span>` : '';
+}
+
+function productPrice(item) {
+  if (typeof item.price !== 'number' || !Number.isFinite(item.price) || item.price < 0) return '';
+  const format = (n) => new Intl.NumberFormat('es-UY', { style: 'currency', currency: 'UYU', maximumFractionDigits: 2 }).format(n);
+  const previous = typeof item.previousPrice === 'number' && Number.isFinite(item.previousPrice) && item.previousPrice > item.price
+    ? `<del class="product-price__previous">${escapeHtml(format(item.previousPrice))}</del> ` : '';
+  return `<p class="product-price">${previous}<strong>${escapeHtml(format(item.price))}</strong>${item.unit ? ' / ' + escapeHtml(item.unit) : ''}</p>`;
 }
 
 function renderStars(rating) {
@@ -136,7 +60,12 @@ function renderStars(rating) {
 }
 
 function mapFeaturedProducts(list) {
-  if (!Array.isArray(list) || !list.length) return DEFAULT_PRODUCTS;
+  if (!Array.isArray(list) || !list.length) list = DEFAULT_PRODUCTS;
+  else {
+    // Local editorial products remain available alongside the API catalog; local entries win by ID.
+    const localIds = new Set(DEFAULT_PRODUCTS.map((p) => p.id));
+    list = [...DEFAULT_PRODUCTS, ...list.filter((p) => p && !localIds.has(p.id || p.name))];
+  }
   return list
     .filter((p) => p && p.active !== false)
     .sort((a, b) => (a.order || 0) - (b.order || 0))
@@ -146,7 +75,11 @@ function mapFeaturedProducts(list) {
       category: p.category || '',
       description: p.description || '',
       img: p.image || p.img || '',
-      alt: p.alt || p.name || ''
+      alt: p.alt || p.name || '',
+      badge: p.badge || '',
+      price: p.price,
+      previousPrice: p.previousPrice,
+      unit: p.unit || ''
     }));
 }
 
@@ -337,25 +270,26 @@ function buildBrandActivities() {
 }
 
 function buildCategories({ business }) {
-  const catalogUrl = business?.catalogUrl || '#';
   return `
     <section id="productos" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 reveal">
       <div class="max-w-2xl mb-10">
         <p class="text-xs tracking-[0.2em] uppercase text-neutral-500 mb-2">Los destacados</p>
         <h2 class="font-display text-3xl sm:text-4xl tracking-tight">Lo que más pedís</h2>
-        <p class="mt-3 text-neutral-600">Elegí una categoría y pedí por el catálogo online.</p>
+        <p class="mt-3 text-neutral-600">Elegí una categoría o producto y consultanos por WhatsApp.</p>
       </div>
       <div class="category-grid">
-        ${DEFAULT_CATEGORIES.map((c) => {
-          const href = c.href || catalogUrl;
+        ${DEFAULT_CATEGORIES.filter((c) => c.active !== false).map((c) => {
+          const href = c.href === '#ubicacion' ? c.href : productInquiryUrl(business, c.name);
           const external = !String(href).startsWith('#');
           return `
             <a class="category-tile" href="${escapeHtml(href)}" ${external ? 'target="_blank" rel="noopener"' : ''}>
               <img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async">
               <div class="category-tile__overlay" aria-hidden="true"></div>
+              ${offerLabel(c)}
               <div class="category-tile__label">
                 <p class="font-display text-2xl tracking-tight">${escapeHtml(c.name)}</p>
                 <p class="text-sm text-white/80 mt-1">${escapeHtml(c.description)}</p>
+                ${productPrice(c)}
               </div>
             </a>
           `;
@@ -365,7 +299,7 @@ function buildCategories({ business }) {
   `;
 }
 
-function buildProductStrip({ products }) {
+function buildProductStrip({ products, business }) {
   if (!products?.length) return '';
   return `
     <section class="border-y border-neutral-200 bg-neutral-50 reveal" aria-label="Productos destacados">
@@ -379,12 +313,15 @@ function buildProductStrip({ products }) {
         <div class="product-strip">
           ${products.map((p) => `
             <article class="product-strip__item">
-              <button type="button" class="product-img-btn w-full text-left" data-src="${escapeHtml(p.img)}" data-alt="${escapeHtml(p.alt)}" data-caption="${escapeHtml(p.name)}">
+              <a class="product-strip__link" href="${escapeHtml(productInquiryUrl(business, p.name))}" target="_blank" rel="noopener" aria-label="${escapeHtml('Consultar por ' + p.name + ' en WhatsApp')}">
+                ${offerLabel(p)}
                 <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.alt)}" loading="lazy" decoding="async">
-              </button>
               <p class="mt-3 text-xs tracking-[0.14em] uppercase text-neutral-500">${escapeHtml(p.category)}</p>
               <h3 class="font-display text-lg tracking-tight mt-1">${escapeHtml(p.name)}</h3>
               <p class="text-sm text-neutral-600 mt-1 leading-relaxed">${escapeHtml(p.description)}</p>
+              ${productPrice(p)}
+              <span class="product-inquiry">Consultar por WhatsApp</span>
+              </a>
             </article>
           `).join('')}
         </div>
@@ -660,7 +597,7 @@ export function initializeHome({ business, webContent, showToast, openLightbox }
     ${buildPromos({ business, webContent })}
     ${buildBrandActivities()}
     ${buildCategories({ business })}
-    ${buildProductStrip({ products })}
+    ${buildProductStrip({ products, business })}
     ${buildOrderStrip({ business })}
     ${buildTestimonials({ testimonials })}
     ${buildEvents({ business })}

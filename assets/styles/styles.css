@@ -448,3 +448,11 @@ details.faq-item[open] > summary::after {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Product inquiry links and editorial offers */
+.product-strip__link { position: relative; display: block; color: inherit; text-decoration: none; }
+.product-badge { position: absolute; z-index: 2; top: 12px; left: 12px; background: #b90062; color: #fff; padding: 6px 12px; font-size: .85rem; font-weight: 600; border-radius: 3px; }
+.product-price { margin-top: .5rem; font-size: 1.15rem; }
+.product-price__previous { font-size: .9em; opacity: .8; }
+.product-inquiry { display: inline-block; margin-top: .65rem; color: #a50058; font-size: .875rem; font-weight: 600; }
+.category-tile .product-price { color: #fff; }
