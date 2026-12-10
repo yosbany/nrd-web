@@ -165,6 +165,7 @@ function buildHero({ business }) {
 
 function buildPromos({ business, webContent }) {
   const catalogUrl = business?.catalogUrl || '#';
+  const lunchUrl = business?.lunchUrl || 'https://catalogo.nrdonline.site/lunch/';
   const notice = webContent?.banner;
   const firstPromo = (notice?.enabled && notice.text)
     ? {
@@ -184,15 +185,13 @@ function buildPromos({ business, webContent }) {
         external: true
       };
 
-  const waDigits = String(business?.whatsappE164 || '+59899646848').replace(/[^\d]/g, '');
-  const lunchLink = `https://wa.me/${waDigits}?text=${encodeURIComponent('Hola! Quiero reservar un lunch para las fiestas.')}`;
   const promos = [
     {
       id: 'lunch-combos',
       title: 'Combos de lunch para tus fiestas',
       body: 'Elegí entre tres opciones con descuento: 80 bocaditos para 5 personas por $1.256, 150 para 10 por $2.538 o 225 para 15 por $3.413. Reservá con anticipación.',
-      cta: 'Reservá por WhatsApp',
-      href: lunchLink,
+      cta: 'Pedir lunch online',
+      href: lunchUrl,
       image: 'assets/images/promotions/lunch-combos-2026.webp',
       alt: 'Tres combos de lunch para las fiestas: Mesa de Encuentro, Brindis Compartido y Fiesta a lo Grande. Reservas al 099 646 848.',
       poster: true,
@@ -204,8 +203,8 @@ function buildPromos({ business, webContent }) {
       id: 'lunch-fiestas',
       title: 'Lunch para tus fiestas',
       body: 'Armá tu lunch a gusto para Navidad, Año Nuevo y reuniones familiares. Elegí tus bocaditos y masas finas.',
-      cta: 'Reservá por WhatsApp',
-      href: lunchLink,
+      cta: 'Pedir lunch online',
+      href: lunchUrl,
       image: 'assets/images/promotions/lunch-fiestas-2026.png',
       alt: 'Menú de lunch para las fiestas de Nueva Río D’or: sándwiches copetín, pebetes, canastitas, empanaditas, medialunitas, tartas, jesuitas, alemanitas y masas finas. Reservas al 099 646 848.',
       poster: true,
@@ -269,17 +268,26 @@ function buildBrandActivities() {
   `;
 }
 
+function resolveCategoryHref(category, business) {
+  const catalogUrl = business?.catalogUrl || '#';
+  const lunchUrl = business?.lunchUrl || 'https://catalogo.nrdonline.site/lunch/';
+  if (category?.href === '#ubicacion') return '#ubicacion';
+  if (category?.href === 'lunch' || category?.id === 'eventos') return lunchUrl;
+  if (category?.href && String(category.href).startsWith('#')) return category.href;
+  return catalogUrl;
+}
+
 function buildCategories({ business }) {
   return `
     <section id="productos" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 reveal">
       <div class="max-w-2xl mb-10">
         <p class="text-xs tracking-[0.2em] uppercase text-neutral-500 mb-2">Los destacados</p>
         <h2 class="font-display text-3xl sm:text-4xl tracking-tight">Lo que más pedís</h2>
-        <p class="mt-3 text-neutral-600">Elegí una categoría o producto y consultanos por WhatsApp.</p>
+        <p class="mt-3 text-neutral-600">Elegí una categoría y pedí por el catálogo online.</p>
       </div>
       <div class="category-grid">
         ${DEFAULT_CATEGORIES.filter((c) => c.active !== false).map((c) => {
-          const href = c.href === '#ubicacion' ? c.href : productInquiryUrl(business, c.name);
+          const href = resolveCategoryHref(c, business);
           const external = !String(href).startsWith('#');
           return `
             <a class="category-tile" href="${escapeHtml(href)}" ${external ? 'target="_blank" rel="noopener"' : ''}>
@@ -301,6 +309,7 @@ function buildCategories({ business }) {
 
 function buildProductStrip({ products, business }) {
   if (!products?.length) return '';
+  const catalogUrl = business?.catalogUrl || 'https://catalogo.nrdonline.site/';
   return `
     <section class="border-y border-neutral-200 bg-neutral-50 reveal" aria-label="Productos destacados">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
@@ -313,14 +322,14 @@ function buildProductStrip({ products, business }) {
         <div class="product-strip">
           ${products.map((p) => `
             <article class="product-strip__item">
-              <a class="product-strip__link" href="${escapeHtml(productInquiryUrl(business, p.name))}" target="_blank" rel="noopener" aria-label="${escapeHtml('Consultar por ' + p.name + ' en WhatsApp')}">
+              <a class="product-strip__link" href="${escapeHtml(catalogUrl)}" target="_blank" rel="noopener" aria-label="${escapeHtml('Pedir ' + p.name + ' en el catálogo')}">
                 ${offerLabel(p)}
                 <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.alt)}" loading="lazy" decoding="async">
               <p class="mt-3 text-xs tracking-[0.14em] uppercase text-neutral-500">${escapeHtml(p.category)}</p>
               <h3 class="font-display text-lg tracking-tight mt-1">${escapeHtml(p.name)}</h3>
               <p class="text-sm text-neutral-600 mt-1 leading-relaxed">${escapeHtml(p.description)}</p>
               ${productPrice(p)}
-              <span class="product-inquiry">Consultar por WhatsApp</span>
+              <span class="product-inquiry">Pedir en el catálogo</span>
               </a>
             </article>
           `).join('')}
@@ -383,6 +392,7 @@ function buildTestimonials({ testimonials }) {
 }
 
 function buildEvents({ business }) {
+  const lunchUrl = business?.lunchUrl || 'https://catalogo.nrdonline.site/lunch/';
   const waDigits = String(business?.whatsappE164 || '').replace(/[^\d]/g, '');
   const waMsg = encodeURIComponent('Hola! Quiero consultar por lunch para un evento.');
   const waLink = waDigits ? `https://wa.me/${waDigits}?text=${waMsg}` : '#';
@@ -401,8 +411,9 @@ function buildEvents({ business }) {
             <li>Retiro o envío a coordinar</li>
             <li>Consulta por WhatsApp (solo mensajes, no llamadas)</li>
           </ul>
-          <div class="mt-8">
-            <a href="${escapeHtml(waLink)}" target="_blank" rel="noopener" class="btn btn-primary">Consultar por WhatsApp</a>
+          <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <a href="${escapeHtml(lunchUrl)}" target="_blank" rel="noopener" class="btn btn-primary">Pedir lunch online</a>
+            <a href="${escapeHtml(waLink)}" target="_blank" rel="noopener" class="btn-ghost text-neutral-700">Consultar por WhatsApp</a>
           </div>
         </div>
         <div class="overflow-hidden min-h-[280px]">

@@ -18,6 +18,7 @@ const BUSINESS_DEFAULTS = {
   whatsappDisplay: '+598 99 646 848',
   whatsappMessage: 'Hola! Quiero coordinar un pedido especial (gran volumen / evento).',
   catalogUrl: 'https://catalogo.nrdonline.site/',
+  lunchUrl: 'https://catalogo.nrdonline.site/lunch/',
   pedidosYaUrl: 'https://www.pedidosya.com.uy/restaurantes/montevideo/panaderia-nueva-rio-dor-f259bb10-32bc-4e1d-934b-908a08efcc7c-menu?origin=shop_list',
   mapQuery: 'Dr Juan B. Morelli 3475, 11400 Montevideo, Uruguay',
   hoursDisplay: 'Mar–Dom 7:30–22:30 • Lun cerrado',
@@ -41,6 +42,7 @@ function applyWebContent(web) {
 
   const links = web.links && typeof web.links === 'object' ? web.links : {};
   if (links.catalogUrl) BUSINESS.catalogUrl = String(links.catalogUrl);
+  if (links.lunchUrl) BUSINESS.lunchUrl = String(links.lunchUrl);
   if (links.pedidosYaUrl) BUSINESS.pedidosYaUrl = String(links.pedidosYaUrl);
   if (links.instagramUrl) BUSINESS.instagramUrl = String(links.instagramUrl);
   if (links.facebookUrl) BUSINESS.facebookUrl = String(links.facebookUrl);

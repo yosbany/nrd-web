@@ -89,7 +89,7 @@ export const DEFAULT_CATEGORIES = [
     name: 'Lunch & eventos',
     description: 'Para reuniones y celebraciones',
     image: 'assets/images/gallery/vitrina.webp',
-    href: '#eventos'
+    href: 'lunch'
   },
   {
     id: 'local',
